@@ -48,7 +48,7 @@
   <main>
     <section class="hero" id="home"><div class="hero-inner">
       <div class="hero-copy"><div class="eyebrow">Sree Sai Lakshmi Gold</div><h1>Cash for Gold.<span class="h1-ta">பழைய தங்கம், வெள்ளி<br>உடனடி பணம்.</span></h1><p>தங்கம், வெள்ளி, வைரம் மற்றும் அடகு நகைகளுக்கு நியாயமான மதிப்பீடு. உங்கள் இடத்திற்கே வந்து நகைகளை மதிப்பிட்டு, உடனடியாகப் பணம் வழங்குகிறோம்.</p><div class="tag-row"><span class="tag">Gold</span><span class="tag">Silver</span><span class="tag">Diamond</span><span class="tag">Cash for Gold</span></div><div class="hero-actions"><a class="button lead-cta" href="#lead-form">நகை விவரம் அனுப்புங்கள்&nbsp; →</a><a class="button secondary" href="tel:+919791441026">☎&nbsp; 9791 441 026</a></div><div class="hero-note">அடகு நகையை மீட்டு — அதிக விலைக்கு விற்க அழைக்கவும்</div></div>
-      <div class="hero-image-wrap"><video class="hero-video" id="hero-video" autoplay muted loop playsinline preload="metadata" aria-label="Sree Sai Lakshmi Gold advertisement video"><source src="assets/sree-sai-gold-hero.mp4" type="video/mp4">Your browser does not support this video.</video><button class="video-sound-toggle" id="video-sound-toggle" type="button" aria-label="ஒலியுடன் பார்க்க" aria-pressed="false">🔊</button></div>
+      <div class="hero-image-wrap"><video class="hero-video" id="hero-video" autoplay muted loop playsinline preload="metadata" aria-label="Sree Sai Lakshmi Gold advertisement video"><source src="assets/sree-sai-gold-hero.mp4" type="video/mp4">Your browser does not support this video.</video><button class="video-sound-toggle" id="video-sound-toggle" type="button" aria-label="ஒலியை இயக்கவும்" aria-pressed="false">🔇</button></div>
     </div></section>
     <div class="proof"><div class="proof-inner"><div class="proof-item"><strong>துல்லியமான மதிப்பீடு</strong><span>Clear valuation</span></div><div class="proof-item"><strong>உடனடி பணம்</strong><span>Quick payment</span></div><div class="proof-item"><strong>நம்பகமான சேவை</strong><span>Trusted service</span></div></div></div>
     <section class="lead-section" id="lead-form" aria-labelledby="lead-title"><div class="lead-card"><div class="lead-heading"><div class="eyebrow">மதிப்பீட்டிற்கான விவரங்கள்</div><h2 id="lead-title">உங்கள் நகைக்கு விலை கேளுங்கள்</h2><p>கீழே உள்ள விவரங்களை நிரப்புங்கள். சமர்ப்பித்ததும் WhatsApp-ல் தகவல் தயார் ஆகும்.</p></div><form class="lead-form" id="gold-lead-form"><div class="lead-grid">
@@ -136,13 +136,15 @@
     const heroVideo=document.getElementById('hero-video');
     const videoSoundToggle=document.getElementById('video-sound-toggle');
     videoSoundToggle.addEventListener('click',()=>{
-      heroVideo.muted=!heroVideo.muted;
+      const enableSound=heroVideo.muted;
+      heroVideo.muted=!enableSound;
+      heroVideo.defaultMuted=!enableSound;
+      if(enableSound) heroVideo.removeAttribute('muted'); else heroVideo.setAttribute('muted','');
       heroVideo.volume=1;
       heroVideo.play().catch(()=>{});
-      const soundOn=!heroVideo.muted;
-      videoSoundToggle.textContent=soundOn?'🔇':'🔊';
-      videoSoundToggle.setAttribute('aria-label',soundOn?'ஒலியை நிறுத்தவும்':'ஒலியுடன் பார்க்க');
-      videoSoundToggle.setAttribute('aria-pressed',String(soundOn));
+      videoSoundToggle.textContent=enableSound?'🔊':'🔇';
+      videoSoundToggle.setAttribute('aria-label',enableSound?'ஒலியை நிறுத்தவும்':'ஒலியை இயக்கவும்');
+      videoSoundToggle.setAttribute('aria-pressed',String(enableSound));
     });
     const aboutSection=document.querySelector('.about-section');
     if(aboutSection){
